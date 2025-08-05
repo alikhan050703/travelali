@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali and The Wild | Premium Adventure Tours</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #3a7d44;
+            --secondary: #254d32;
+            --accent: #d69f3a;
+            --light: #f5f5f5;
+            --dark: #1a2e22;
+            --text: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--accent);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto;
+        }
+        
+        /* Admin Login Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .login-modal {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .login-modal h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .login-modal .btn {
+            width: 100%;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 2000;
+        }
+        
+        .admin-panel.active {
+            display: block;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-admin {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .admin-section {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .admin-section h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .image-preview {
+            width: 100%;
+            height: 150px;
+            background: #f5f5f5;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .tour-item-editor {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .tour-item-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .tour-item-list div {
+            padding: 10px;
+            background: white;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .tour-item-list div:hover {
+            background: #f0f0f0;
+        }
+        
+        .tour-item-list div.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(26, 46, 34, 0.9);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            background-color: rgba(26, 46, 34, 1);
+            padding: 15px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 40px;
+            margin-right: 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: white;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        /* Tours Section */
+        .tours {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        
+        .tour-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .tour-categories button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tour-categories button.active, 
+        .tour-categories button:hover {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .tour-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .tour-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tour-item-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .tour-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .tour-item:hover .tour-item-img img {
+            transform: scale(1.1);
+        }
+        
+        .tour-item-content {
+            padding: 20px;
+        }
+        
+        .tour-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .tour-item-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .tour-item-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .tour-item-desc {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .tour-item-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .tour-item-highlights span {
+            background-color: var(--light);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .tour-item-highlights i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+        
+        .book-btn {
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        
+        .gallery-item:nth-child(6) {
+            grid-column: span 2;
+        }
+        
+        .gallery-item:nth-child(9) {
+            grid-column: span 2;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+        }
+        
+        .testimonials .section-title {
+            color: white;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 0 20px;
+            display: none;
+        }
+        
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .slider-controls {
+            margin-top: 30px;
+        }
+        
+        .slider-controls button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-controls button:hover {
+            color: var(--accent);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #bbb;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-col ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Admin Toggle Button */
+        .admin-toggle {
+            position: fixed;
+            top: 100px;
+            right: 0;
+            background: var(--secondary);
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 5px 0 0 5px;
+            z-index: 1999;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .admin-panel {
+                width: 350px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                order: -1;
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-panel {
+                width: 100%;
+            }
+            
+            .header-container {
+                position: relative;
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--secondary);
+                padding: 20px;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: all 0.3s ease;
+            }
+            
+            nav.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tours-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(6),
+            .gallery-item:nth-child(9) {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="adminLoginModal">
+        <div class="login-modal">
+            <span class="close-modal" id="closeAdminModal">&times;</span>
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label for="adminUsername">Username</label>
+                <input type="text" id="adminUsername" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password">
+            </div>
+            <button class="btn" id="adminLoginBtn">Login</button>
+            <p class="error-message" id="adminLoginError"></p>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>Admin Panel</h2>
+            <span class="close-admin" id="closeAdminPanel">&times;</span>
+        </div>
+        
+        <div class="admin-section">
+            <h3>General Settings</h3>
+            <div class="form-group">
+                <label for="storeName">Business Name</label>
+                <input type="text" id="storeName" placeholder="Enter business name">
+            </div>
+            <div class="form-group">
+                <label for="primaryColor">Primary Color</label>
+                <input type="color" id="primaryColor" value="#3a7d44">
+            </div>
+            <div class="form-group">
+                <label for="secondaryColor">Secondary Color</label>
+                <input type="color" id="secondaryColor" value="#254d32">
+            </div>
+            <div class="form-group">
+                <label for="accentColor">Accent Color</label>
+                <input type="color" id="accentColor" value="#d69f3a">
+            </div>
+            <button class="btn" id="saveGeneral">Save General Settings</button>
+        </div>
+        
+        <div class="admin-section">
+            <h3>Hero Section</h3>
+            <div class="form-group">
+                <label for="heroTitle">Hero Title</label>
+                <input type="text" id="heroTitle" placeholder="Enter hero title">
+            </div>
+            <div class="form-group">
+                <label for="heroSubtitle">Hero Subtitle</label>
+                <textarea id="heroSubtitle" placeholder="Enter hero subtitle"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="heroImage">Hero Background Image URL</label>
+                <input type="text" id="heroImage" placeholder="Enter image URL">
+                <div class="image-preview" id="heroImagePreview">
+                    <span>Image Preview</span>
+                </div>
+            </div>
+            <button class="btn" id="saveHero">Save Hero Settings</button>
+        </div>
+        
+        <div class="admin-section">
+            <h3>About Section</h3>
+            <div class="form-group">
+                <label for="aboutTitle">About Title</label>
+                <input type="text" id="aboutTitle" placeholder="Enter about title">
+            </div>
+            <div class="form-group">
+                <label for="aboutSubtitle">About Subtitle</label>
+                <input type="text" id="aboutSubtitle" placeholder="Enter about subtitle">
+            </div>
+            <div class="form-group">
+                <label for="aboutContent">About Content</label>
+                <textarea id="aboutContent" placeholder="Enter about content"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="aboutImage">About Image URL</label>
+                <input type="text" id="aboutImage" placeholder="Enter image URL">
+                <div class="image-preview" id="aboutImagePreview">
+                    <span>Image Preview</span>
+                </div>
+            </div>
+            <button class="btn" id="saveAbout">Save About Settings</button>
+        </div>
+        
+        <div class="admin-section">
+            <h3>Tour Management</h3>
+            <div class="form-group">
+                <label>Tour Categories</label>
+                <div class="tour-item-list" id="tourCategories">
+                    <!-- Categories will be added here -->
+                </div>
+                <button class="btn" id="addCategory">Add Category</button>
+                <button class="btn" id="deleteCategory" style="background: #e74c3c; margin-top: 10px;">Delete Selected Category</button>
+            </div>
+            
+            <div class="form-group">
+                <label>Tours</label>
+                <div class="tour-item-list" id="tourItemsList">
+                    <!-- Tour items will be added here -->
+                </div>
+                <button class="btn" id="addTourItem">Add Tour</button>
+            </div>
+            
+            <div class="tour-item-editor" id="tourItemEditor" style="display: none;">
+                <div class="form-group">
+                    <label for="itemName">Tour Name</label>
+                    <input type="text" id="itemName" placeholder="Enter tour name">
+                </div>
+                <div class="form-group">
+                    <label for="itemCategory">Category</label>
+                    <select id="itemCategory">
+                        <!-- Categories will be added here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="itemPrice">Price</label>
+                    <input type="text" id="itemPrice" placeholder="Enter price">
+                </div>
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" placeholder="Enter description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="itemHighlights">Highlights (comma separated)</label>
+                    <textarea id="itemHighlights" placeholder="Enter highlights"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="itemImage">Image URL</label>
+                    <input type="text" id="itemImage" placeholder="Enter image URL">
+                    <div class="image-preview" id="itemImagePreview">
+                        <span>Image Preview</span>
+                    </div>
+                </div>
+                <button class="btn" id="saveTourItem">Save Tour</button>
+                <button class="btn" id="deleteTourItem" style="background: #e74c3c;">Delete Tour</button>
+            </div>
+        </div>
+        
+        <div class="admin-section">
+            <h3>Gallery Management</h3>
+            <div class="form-group">
+                <label>Gallery Images</label>
+                <div class="tour-item-list" id="galleryImagesList">
+                    <!-- Gallery images will be added here -->
+                </div>
+                <div class="form-group">
+                    <label for="newGalleryImage">New Image URL</label>
+                    <input type="text" id="newGalleryImage" placeholder="Enter image URL">
+                    <div class="image-preview" id="galleryImagePreview">
+                        <span>Image Preview</span>
+                    </div>
+                </div>
+                <button class="btn" id="addGalleryImage">Add Image</button>
+                <button class="btn" id="deleteGalleryImage" style="background: #e74c3c; margin-top: 10px;">Delete Selected Image</button>
+            </div>
+        </div>
+        
+        <div class="admin-section">
+            <h3>Testimonials</h3>
+            <div class="form-group">
+                <label>Testimonial List</label>
+                <div class="tour-item-list" id="testimonialsList">
+                    <!-- Testimonials will be added here -->
+                </div>
+                <button class="btn" id="addTestimonial">Add Testimonial</button>
+            </div>
+            
+            <div class="tour-item-editor" id="testimonialEditor" style="display: none;">
+                <div class="form-group">
+                    <label for="testimonialText">Testimonial Text</label>
+                    <textarea id="testimonialText" placeholder="Enter testimonial text"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="testimonialAuthor">Author Name</label>
+                    <input type="text" id="testimonialAuthor" placeholder="Enter author name">
+                </div>
+                <div class="form-group">
+                    <label for="testimonialTitle">Author Title</label>
+                    <input type="text" id="testimonialTitle" placeholder="Enter author title">
+                </div>
+                <button class="btn" id="saveTestimonial">Save Testimonial</button>
+                <button class="btn" id="deleteTestimonial" style="background: #e74c3c;">Delete Testimonial</button>
+            </div>
+        </div>
+        
+        <div class="admin-section">
+            <h3>Contact Information</h3>
+            <div class="form-group">
+                <label for="contactPhone">Phone Number</label>
+                <input type="text" id="contactPhone" placeholder="Enter phone number">
+            </div>
+            <div class="form-group">
+                <label for="contactEmail">Email Address</label>
+                <input type="text" id="contactEmail" placeholder="Enter email address">
+            </div>
+            <div class="form-group">
+                <label for="contactAddress">Location</label>
+                <textarea id="contactAddress" placeholder="Enter location"></textarea>
+            </div>
+            <button class="btn" id="saveContact">Save Contact Info</button>
+        </div>
+        
+        <div class="admin-section">
+            <button class="btn" id="logoutAdmin" style="background: #e74c3c;">Logout</button>
+        </div>
+    </div>
+    
+    <!-- Admin Toggle Button (shown when logged in) -->
+    <div class="admin-toggle" id="adminToggle">
+        <i class="fas fa-cog"></i> Admin Panel
+    </div>
+
+    <!-- User Interface -->
+    <div id="userInterface">
+        <!-- Header -->
+        <header id="header">
+            <div class="container header-container">
+                <div class="logo-container">
+                    <a href="#" class="logo" id="storeLogo">Ali and <span>The Wild</span></a>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="nav">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#tours">Tours</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#" id="showAdminLogin">Register</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 id="heroTitleText">Discover the Wild with Ali</h1>
+                <p id="heroSubtitleText">Expert-led adventure tours to the world's most breathtaking wilderness areas</p>
+                <a href="#tours" class="btn">Explore Tours</a>
+                <a href="#contact" class="btn btn-outline">Book Now</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2 class="section-title" id="aboutTitleText">About Ali and The Wild</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 id="aboutSubtitleText">Wilderness Adventures Since 2010</h2>
+                        <p id="aboutContentText">Ali is a passionate wildlife expert and adventure guide with over 10 years of experience leading tours in some of the most remote and beautiful locations on Earth. What began as a personal passion for nature photography evolved into a mission to share these incredible experiences with others.</p>
+                        <p>At Ali and The Wild, we believe that immersive experiences in nature have the power to transform lives. Our small-group tours are carefully designed to provide intimate encounters with wildlife while maintaining the highest standards of safety and environmental responsibility.</p>
+                        <a href="#tours" class="btn">View Our Tours</a>
+                    </div>
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Ali in the wild" id="aboutImageDisplay">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tours Section -->
+        <section class="tours" id="tours">
+            <div class="container">
+                <h2 class="section-title">Our Adventure Tours</h2>
+                <div class="tour-categories" id="tourCategoriesDisplay">
+                    <!-- Categories will be added here -->
+                </div>
+                <div class="tours-grid" id="tourItemsDisplay">
+                    <!-- Tour items will be added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <h2 class="section-title">Wildlife Moments</h2>
+                <p class="text-center" style="margin-bottom: 40px;">Captured during our adventures around the world</p>
+                <div class="gallery-container" id="galleryImagesDisplay">
+                    <!-- Gallery images will be added here -->
+                </div>
+                <div class="text-center" style="margin-top: 40px;">
+                    <a href="https://www.instagram.com/ali.and.thewild/" target="_blank" class="btn btn-outline">
+                        <i class="fab fa-instagram"></i> Follow Our Adventures
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <h2 class="section-title">Traveler Stories</h2>
+                <p class="text-center" style="margin-bottom: 40px;">What our adventurers say about their experiences</p>
+                <div class="testimonial-slider" id="testimonialsDisplay">
+                    <!-- Testimonials will be added here -->
+                </div>
+                <div class="slider-controls">
+                    <button id="prevTestimonial"><i class="fas fa-chevron-left"></i></button>
+                    <button id="nextTestimonial"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Get In Touch</h3>
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <span id="contactPhoneDisplay">+1 (555) 123-4567</span>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span id="contactEmailDisplay">hello@aliandthewild.com</span>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="contactAddressDisplay">Based in Boulder, Colorado<br>Serving adventurers worldwide</span>
+                            </div>
+                        </div>
+                        <h3>Follow Us</h3>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/ali.and.thewild/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <input type="text" id="contactName" placeholder="Your Name" required>
+                        <input type="email" id="contactEmailInput" placeholder="Your Email" required>
+                        <select id="contactTour" required>
+                            <option value="">I'm interested in...</option>
+                            <!-- Tour options will be added here -->
+                        </select>
+                        <textarea id="contactMessage" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-col">
+                        <h3 id="footerStoreName">Ali and The Wild</h3>
+                        <p>Expert-led adventure tours to the world's most breathtaking wilderness areas. Small groups, big experiences.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#tours">Tours</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Tours</h3>
+                        <ul id="footerToursList">
+                            <!-- Tour links will be added here -->
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Newsletter</h3>
+                        <p>Subscribe for tour updates and wildlife stories.</p>
+                        <form>
+                            <input type="email" placeholder="Your Email" required>
+                            <button type="submit" class="btn">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; <span id="currentYear"></span> <span id="copyrightStoreName">Ali and The Wild</span>. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Current year for copyright
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Authentication System
+        const credentials = {
+            admin: {
+                username: "admin",
+                password: "admin123",
+                role: "admin"
+            }
+        };
+        
+        // Check if user is logged in
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        
+        // DOM Elements
+        const adminToggle = document.getElementById('adminToggle');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminLoginModal = document.getElementById('adminLoginModal');
+        const showAdminLogin = document.getElementById('showAdminLogin');
+        
+        // Initialize the website
+        function initializeWebsite() {
+            // Load data from localStorage if available
+            let storeData = {
+                general: {
+                    name: "Ali and The Wild",
+                    primaryColor: "#3a7d44",
+                    secondaryColor: "#254d32",
+                    accentColor: "#d69f3a"
+                },
+                hero: {
+                    title: "Discover the Wild with Ali",
+                    subtitle: "Expert-led adventure tours to the world's most breathtaking wilderness areas",
+                    image: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80"
+                },
+                about: {
+                    title: "About Ali and The Wild",
+                    subtitle: "Wilderness Adventures Since 2010",
+                    content: "Ali is a passionate wildlife expert and adventure guide with over 10 years of experience leading tours in some of the most remote and beautiful locations on Earth. What began as a personal passion for nature photography evolved into a mission to share these incredible experiences with others.",
+                    image: "https://images.unsplash.com/photo-1503917988258-f87a78e3c995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80"
+                },
+                tours: {
+                    categories: ["safari", "trekking", "wildlife", "photography"],
+                    items: [
+                        {
+                            id: 1,
+                            name: "African Safari Adventure",
+                            category: "safari wildlife",
+                            price: "From $4,899",
+                            description: "Experience the Great Migration in Serengeti and witness the Ngorongoro Crater's incredible biodiversity.",
+                            highlights: "Big Five,Luxury Camping,Sunrise Safaris",
+                            image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80"
+                        },
+                        {
+                            id: 2,
+                            name: "Patagonia Wilderness Expedition",
+                            category: "trekking photography",
+                            price: "From $3,499",
+                            description: "Trek through Torres del Paine, witness the Perito Moreno Glacier, and spot pumas in their natural habitat.",
+                            highlights: "Wildlife Viewing,Hiking,Photography",
+                            image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                        },
+                        {
+                            id: 3,
+                            name: "Alaska Wildlife Explorer",
+                            category: "wildlife photography",
+                            price: "From $2,999",
+                            description: "Kayak among icebergs, spot grizzlies fishing for salmon, and witness the Northern Lights in Denali.",
+                            highlights: "Bear Viewing,Kayaking,Glaciers",
+                            image: "https://images.unsplash.com/photo-1517825738774-7de9363ef735?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80"
+                        }
+                    ]
+                },
+                gallery: {
+                    images: [
+                        "https://images.unsplash.com/photo-1534188753412-3e26d0d618d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80",
+                        "https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80",
+                        "https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80",
+                        "https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80",
+                        "https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80",
+                        "https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80",
+                        "https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80",
+                        "https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80"
+                    ]
+                },
+                testimonials: [
+                    {
+                        id: 1,
+                        text: "The Patagonia tour exceeded all my expectations. Ali's knowledge of the wildlife and his ability to spot animals was incredible. I came home with not just photos, but memories that will last a lifetime.",
+                        author: "Sarah J.",
+                        title: "Photographer"
+                    },
+                    {
+                        id: 2,
+                        text: "As a solo female traveler, I felt completely safe and well taken care of on the Alaska tour. The small group size made it feel personal, and we saw bears every single day!",
+                        author: "Michael T.",
+                        title: "Wildlife Biologist"
+                    },
+                    {
+                        id: 3,
+                        text: "I've been on many safaris, but none compared to the experience with Ali in Tanzania. His connections with local guides and respect for the animals made this trip truly special.",
+                        author: "Raj P.",
+                        title: "Conservationist"
+                    }
+                ],
+                contact: {
+                    phone: "+1 (555) 123-4567",
+                    email: "hello@aliandthewild.com",
+                    address: "Based in Boulder, Colorado\nServing adventurers worldwide"
+                }
+            };
+            
+            if (localStorage.getItem('storeData')) {
+                storeData = JSON.parse(localStorage.getItem('storeData'));
+            } else {
+                localStorage.setItem('storeData', JSON.stringify(storeData));
+            }
+            
+            // Apply general settings
+            document.getElementById('storeLogo').innerHTML = storeData.general.name.replace(' and ', ' and <span>') + '</span>';
+            document.getElementById('footerStoreName').textContent = storeData.general.name;
+            document.getElementById('copyrightStoreName').textContent = storeData.general.name;
+            
+            // Set CSS variables for colors
+            document.documentElement.style.setProperty('--primary', storeData.general.primaryColor);
+            document.documentElement.style.setProperty('--secondary', storeData.general.secondaryColor);
+            document.documentElement.style.setProperty('--accent', storeData.general.accentColor);
+            
+            // Hero Section
+            document.getElementById('heroTitleText').textContent = storeData.hero.title;
+            document.getElementById('heroSubtitleText').textContent = storeData.hero.subtitle;
+            document.querySelector('.hero').style.background = `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('${storeData.hero.image}') no-repeat center center/cover`;
+            
+            // About Section
+            document.getElementById('aboutTitleText').textContent = storeData.about.title;
+            document.getElementById('aboutSubtitleText').textContent = storeData.about.subtitle;
+            document.getElementById('aboutContentText').textContent = storeData.about.content;
+            document.getElementById('aboutImageDisplay').src = storeData.about.image;
+            
+            // Tours Section
+            renderTourCategories();
+            renderTourItems();
+            
+            // Gallery Section
+            renderGalleryImages();
+            
+            // Testimonials Section
+            renderTestimonials();
+            
+            // Contact Section
+            document.getElementById('contactPhoneDisplay').textContent = storeData.contact.phone;
+            document.getElementById('contactEmailDisplay').textContent = storeData.contact.email;
+            document.getElementById('contactAddressDisplay').innerHTML = storeData.contact.address.replace(/\n/g, '<br>');
+            
+            // Populate tour options in contact form
+            const tourSelect = document.getElementById('contactTour');
+            tourSelect.innerHTML = '<option value="">I\'m interested in...</option>';
+            storeData.tours.items.forEach(tour => {
+                const option = document.createElement('option');
+                option.value = tour.id;
+                option.textContent = tour.name;
+                tourSelect.appendChild(option);
+            });
+            
+            // Footer tours list
+            const footerToursList = document.getElementById('footerToursList');
+            footerToursList.innerHTML = '';
+            storeData.tours.items.forEach(tour => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="#tours">${tour.name}</a>`;
+                footerToursList.appendChild(li);
+            });
+            
+            // Admin Panel Form Values
+            document.getElementById('storeName').value = storeData.general.name;
+            document.getElementById('primaryColor').value = storeData.general.primaryColor;
+            document.getElementById('secondaryColor').value = storeData.general.secondaryColor;
+            document.getElementById('accentColor').value = storeData.general.accentColor;
+            
+            document.getElementById('heroTitle').value = storeData.hero.title;
+            document.getElementById('heroSubtitle').value = storeData.hero.subtitle;
+            document.getElementById('heroImage').value = storeData.hero.image;
+            document.getElementById('heroImagePreview').innerHTML = storeData.hero.image ? 
+                `<img src="${storeData.hero.image}" alt="Hero Image">` : '<span>Image Preview</span>';
+            
+            document.getElementById('aboutTitle').value = storeData.about.title;
+            document.getElementById('aboutSubtitle').value = storeData.about.subtitle;
+            document.getElementById('aboutContent').value = storeData.about.content;
+            document.getElementById('aboutImage').value = storeData.about.image;
+            document.getElementById('aboutImagePreview').innerHTML = storeData.about.image ? 
+                `<img src="${storeData.about.image}" alt="About Image">` : '<span>Image Preview</span>';
+            
+            document.getElementById('contactPhone').value = storeData.contact.phone;
+            document.getElementById('contactEmail').value = storeData.contact.email;
+            document.getElementById('contactAddress').value = storeData.contact.address;
+            
+            // Tour Editor
+            renderTourCategoriesEditor();
+            renderTourItemsList();
+            renderGalleryImagesList();
+            renderTestimonialsList();
+        }
+        
+        // Render tour categories in the display
+        function renderTourCategories() {
+            const tourCategoriesDisplay = document.getElementById('tourCategoriesDisplay');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            // Clear existing categories (except "All")
+            while (tourCategoriesDisplay.children.length > 1) {
+                tourCategoriesDisplay.removeChild(tourCategoriesDisplay.lastChild);
+            }
+            
+            // Add categories from data
+            storeData.tours.categories.forEach(category => {
+                const button = document.createElement('button');
+                button.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                button.setAttribute('data-category', category);
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('.tour-categories button').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    filterTours(category);
+                });
+                tourCategoriesDisplay.appendChild(button);
+            });
+        }
+        
+        // Filter tour items by category
+        function filterTours(category) {
+            const tourItems = document.querySelectorAll('.tour-item');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            tourItems.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category').includes(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Render tour items in the display
+        function renderTourItems() {
+            const tourItemsDisplay = document.getElementById('tourItemsDisplay');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            tourItemsDisplay.innerHTML = '';
+            
+            storeData.tours.items.forEach(item => {
+                const tourItem = document.createElement('div');
+                tourItem.className = 'tour-item';
+                tourItem.setAttribute('data-category', item.category);
+                tourItem.setAttribute('data-id', item.id);
+                
+                // Create highlights HTML
+                let highlightsHTML = '';
+                if (item.highlights) {
+                    const highlights = item.highlights.split(',');
+                    highlights.forEach(highlight => {
+                        let icon = 'fa-star';
+                        if (highlight.includes('Big Five')) icon = 'fa-lion';
+                        if (highlight.includes('Viewing')) icon = 'fa-binoculars';
+                        if (highlight.includes('Hiking')) icon = 'fa-hiking';
+                        if (highlight.includes('Photography')) icon = 'fa-camera';
+                        if (highlight.includes('Bear')) icon = 'fa-bear';
+                        if (highlight.includes('Kayaking')) icon = 'fa-water';
+                        if (highlight.includes('Glaciers')) icon = 'fa-mountain';
+                        if (highlight.includes('Camping')) icon = 'fa-campground';
+                        if (highlight.includes('Sunrise')) icon = 'fa-sun';
+                        
+                        highlightsHTML += `<span><i class="fas ${icon}"></i> ${highlight.trim()}</span>`;
+                    });
+                }
+                
+                tourItem.innerHTML = `
+                    <div class="tour-item-img">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="tour-item-content">
+                        <div class="tour-item-header">
+                            <h3 class="tour-item-title">${item.name}</h3>
+                            <span class="tour-item-price">${item.price}</span>
+                        </div>
+                        <p class="tour-item-desc">${item.description}</p>
+                        <div class="tour-item-highlights">
+                            ${highlightsHTML}
+                        </div>
+                        <button class="btn book-btn" data-id="${item.id}">Book Now</button>
+                    </div>
+                `;
+                
+                tourItemsDisplay.appendChild(tourItem);
+            });
+            
+            // Add event listeners to book buttons
+            document.querySelectorAll('.book-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const itemId = btn.getAttribute('data-id');
+                    const storeData = JSON.parse(localStorage.getItem('storeData'));
+                    const tour = storeData.tours.items.find(item => item.id == itemId);
+                    
+                    if (tour) {
+                        // Redirect to WhatsApp with booking information
+                        const whatsappNumber = "+1234567890"; // Replace with actual WhatsApp number
+                        const message = `I'd like to book the ${tour.name} tour. Please contact me to proceed.`;
+                        window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+                    }
+                });
+            });
+        }
+        
+        // Render gallery images in the display
+        function renderGalleryImages() {
+            const galleryImagesDisplay = document.getElementById('galleryImagesDisplay');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            galleryImagesDisplay.innerHTML = '';
+            
+            storeData.gallery.images.forEach((image, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                
+                // Apply special spans for first, sixth and ninth items
+                if (index === 0) {
+                    galleryItem.style.gridColumn = 'span 2';
+                    galleryItem.style.gridRow = 'span 2';
+                } else if (index === 5 || index === 8) {
+                    galleryItem.style.gridColumn = 'span 2';
+                }
+                
+                galleryItem.innerHTML = `<img src="${image}" alt="Gallery Image ${index + 1}">`;
+                galleryImagesDisplay.appendChild(galleryItem);
+            });
+        }
+        
+        // Render testimonials in the display
+        function renderTestimonials() {
+            const testimonialsDisplay = document.getElementById('testimonialsDisplay');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            testimonialsDisplay.innerHTML = '';
+            
+            storeData.testimonials.forEach((testimonial, index) => {
+                const testimonialDiv = document.createElement('div');
+                testimonialDiv.className = 'testimonial';
+                if (index === 0) testimonialDiv.classList.add('active');
+                
+                testimonialDiv.innerHTML = `
+                    <p class="testimonial-text">"${testimonial.text}"</p>
+                    <p class="testimonial-author">- ${testimonial.author}, ${testimonial.title}</p>
+                `;
+                
+                testimonialsDisplay.appendChild(testimonialDiv);
+            });
+        }
+        
+        // Render tour categories in the editor
+        function renderTourCategoriesEditor() {
+            const tourCategoriesList = document.getElementById('tourCategories');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            tourCategoriesList.innerHTML = '';
+            
+            storeData.tours.categories.forEach(category => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                categoryDiv.setAttribute('data-category', category);
+                categoryDiv.addEventListener('click', () => {
+                    // Highlight selected category
+                    document.querySelectorAll('#tourCategories div').forEach(div => {
+                        div.classList.remove('active');
+                    });
+                    categoryDiv.classList.add('active');
+                });
+                tourCategoriesList.appendChild(categoryDiv);
+            });
+            
+            // Update category dropdown in tour item editor
+            const categoryDropdown = document.getElementById('itemCategory');
+            categoryDropdown.innerHTML = '';
+            storeData.tours.categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                categoryDropdown.appendChild(option);
+            });
+        }
+        
+        // Render tour items list in the editor
+        function renderTourItemsList() {
+            const tourItemsList = document.getElementById('tourItemsList');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            tourItemsList.innerHTML = '';
+            
+            storeData.tours.items.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.textContent = item.name;
+                itemDiv.setAttribute('data-id', item.id);
+                itemDiv.addEventListener('click', () => {
+                    // Highlight selected item
+                    document.querySelectorAll('#tourItemsList div').forEach(div => {
+                        div.classList.remove('active');
+                    });
+                    itemDiv.classList.add('active');
+                    
+                    // Load item data into editor
+                    loadTourItemIntoEditor(item.id);
+                });
+                tourItemsList.appendChild(itemDiv);
+            });
+        }
+        
+        // Load tour item data into editor
+        function loadTourItemIntoEditor(itemId) {
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            const item = storeData.tours.items.find(item => item.id == itemId);
+            
+            if (!item) return;
+            
+            document.getElementById('tourItemEditor').style.display = 'block';
+            document.getElementById('itemName').value = item.name;
+            document.getElementById('itemCategory').value = item.category.split(' ')[0]; // Take first category
+            document.getElementById('itemPrice').value = item.price;
+            document.getElementById('itemDescription').value = item.description;
+            document.getElementById('itemHighlights').value = item.highlights;
+            document.getElementById('itemImage').value = item.image;
+            document.getElementById('itemImagePreview').innerHTML = item.image ? 
+                `<img src="${item.image}" alt="${item.name}">` : '<span>Image Preview</span>';
+            
+            // Set delete button to work with this item
+            document.getElementById('deleteTourItem').onclick = () => {
+                if (confirm(`Are you sure you want to delete "${item.name}"?`)) {
+                    deleteTourItem(item.id);
+                }
+            };
+            
+            // Show delete button
+            document.getElementById('deleteTourItem').style.display = 'inline-block';
+        }
+        
+        // Delete a tour item
+        function deleteTourItem(itemId) {
+            let storeData = JSON.parse(localStorage.getItem('storeData'));
+            storeData.tours.items = storeData.tours.items.filter(item => item.id != itemId);
+            localStorage.setItem('storeData', JSON.stringify(storeData));
+            
+            renderTourItems();
+            renderTourItemsList();
+            document.getElementById('tourItemEditor').style.display = 'none';
+        }
+        
+        // Delete a category
+        function deleteCategory() {
+            const selectedCategory = document.querySelector('#tourCategories div.active');
+            if (!selectedCategory) {
+                alert('Please select a category to delete');
+                return;
+            }
+            
+            const category = selectedCategory.getAttribute('data-category');
+            let storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            // Check if any items belong to this category
+            const itemsInCategory = storeData.tours.items.filter(item => item.category.includes(category));
+            if (itemsInCategory.length > 0) {
+                if (!confirm(`This category has ${itemsInCategory.length} tours. Deleting it will remove the category from these tours. Continue?`)) {
+                    return;
+                }
+                
+                // Remove category from tours
+                storeData.tours.items.forEach(item => {
+                    item.category = item.category.replace(category, '').trim();
+                });
+            }
+            
+            // Remove category
+            storeData.tours.categories = storeData.tours.categories.filter(cat => cat !== category);
+            
+            localStorage.setItem('storeData', JSON.stringify(storeData));
+            
+            // Update UI
+            renderTourCategories();
+            renderTourItems();
+            renderTourCategoriesEditor();
+            renderTourItemsList();
+            document.getElementById('tourItemEditor').style.display = 'none';
+        }
+        
+        // Render gallery images in admin panel
+        function renderGalleryImagesList() {
+            const galleryImagesList = document.getElementById('galleryImagesList');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            galleryImagesList.innerHTML = '';
+            
+            storeData.gallery.images.forEach(image => {
+                const imageDiv = document.createElement('div');
+                imageDiv.setAttribute('data-image', image);
+                imageDiv.innerHTML = `<img src="${image}" style="height: 30px; margin-right: 10px;"> ${image.substring(0, 30)}...`;
+                galleryImagesList.appendChild(imageDiv);
+            });
+            
+            // Add click event to select images for deletion
+            document.querySelectorAll('#galleryImagesList div').forEach(div => {
+                div.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+        }
+        
+        // Render testimonials list in admin panel
+        function renderTestimonialsList() {
+            const testimonialsList = document.getElementById('testimonialsList');
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            testimonialsList.innerHTML = '';
+            
+            storeData.testimonials.forEach(testimonial => {
+                const testimonialDiv = document.createElement('div');
+                testimonialDiv.textContent = `${testimonial.author} - ${testimonial.text.substring(0, 50)}...`;
+                testimonialDiv.setAttribute('data-id', testimonial.id);
+                testimonialDiv.addEventListener('click', () => {
+                    // Highlight selected testimonial
+                    document.querySelectorAll('#testimonialsList div').forEach(div => {
+                        div.classList.remove('active');
+                    });
+                    testimonialDiv.classList.add('active');
+                    
+                    // Load testimonial data into editor
+                    loadTestimonialIntoEditor(testimonial.id);
+                });
+                testimonialsList.appendChild(testimonialDiv);
+            });
+        }
+        
+        // Load testimonial data into editor
+        function loadTestimonialIntoEditor(testimonialId) {
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            const testimonial = storeData.testimonials.find(t => t.id == testimonialId);
+            
+            if (!testimonial) return;
+            
+            document.getElementById('testimonialEditor').style.display = 'block';
+            document.getElementById('testimonialText').value = testimonial.text;
+            document.getElementById('testimonialAuthor').value = testimonial.author;
+            document.getElementById('testimonialTitle').value = testimonial.title;
+            
+            // Set delete button to work with this testimonial
+            document.getElementById('deleteTestimonial').onclick = () => {
+                if (confirm(`Are you sure you want to delete testimonial from ${testimonial.author}?`)) {
+                    deleteTestimonial(testimonial.id);
+                }
+            };
+            
+            // Show delete button
+            document.getElementById('deleteTestimonial').style.display = 'inline-block';
+        }
+        
+        // Delete a testimonial
+        function deleteTestimonial(testimonialId) {
+            let storeData = JSON.parse(localStorage.getItem('storeData'));
+            storeData.testimonials = storeData.testimonials.filter(t => t.id != testimonialId);
+            localStorage.setItem('storeData', JSON.stringify(storeData));
+            
+            renderTestimonials();
+            renderTestimonialsList();
+            document.getElementById('testimonialEditor').style.display = 'none';
+        }
+        
+        // Delete selected gallery images
+        function deleteGalleryImages() {
+            const selectedImages = document.querySelectorAll('#galleryImagesList div.active');
+            if (selectedImages.length === 0) {
+                alert('Please select images to delete');
+                return;
+            }
+            
+            let storeData = JSON.parse(localStorage.getItem('storeData'));
+            const imagesToDelete = Array.from(selectedImages).map(img => img.getAttribute('data-image'));
+            
+            storeData.gallery.images = storeData.gallery.images.filter(img => !imagesToDelete.includes(img));
+            localStorage.setItem('storeData', JSON.stringify(storeData));
+            
+            renderGalleryImages();
+            renderGalleryImagesList();
+        }
+        
+        // Save data to localStorage
+        function saveData() {
+            let storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            // General Settings
+            storeData.general.name = document.getElementById('storeName').value;
+            storeData.general.primaryColor = document.getElementById('primaryColor').value;
+            storeData.general.secondaryColor = document.getElementById('secondaryColor').value;
+            storeData.general.accentColor = document.getElementById('accentColor').value;
+            
+            // Hero Section
+            storeData.hero.title = document.getElementById('heroTitle').value;
+            storeData.hero.subtitle = document.getElementById('heroSubtitle').value;
+            storeData.hero.image = document.getElementById('heroImage').value;
+            
+            // About Section
+            storeData.about.title = document.getElementById('aboutTitle').value;
+            storeData.about.subtitle = document.getElementById('aboutSubtitle').value;
+            storeData.about.content = document.getElementById('aboutContent').value;
+            storeData.about.image = document.getElementById('aboutImage').value;
+            
+            // Contact Section
+            storeData.contact.phone = document.getElementById('contactPhone').value;
+            storeData.contact.email = document.getElementById('contactEmail').value;
+            storeData.contact.address = document.getElementById('contactAddress').value;
+            
+            localStorage.setItem('storeData', JSON.stringify(storeData));
+            
+            // Update the UI
+            initializeWebsite();
+        }
+        
+        // Add new category
+        function addCategory() {
+            const newCategory = prompt('Enter new category name (lowercase, no spaces):');
+            if (newCategory) {
+                let storeData = JSON.parse(localStorage.getItem('storeData'));
+                
+                if (storeData.tours.categories.includes(newCategory)) {
+                    alert('Category already exists!');
+                    return;
+                }
+                
+                storeData.tours.categories.push(newCategory);
+                localStorage.setItem('storeData', JSON.stringify(storeData));
+                
+                renderTourCategories();
+                renderTourCategoriesEditor();
+            }
+        }
+        
+        // Add new tour item
+        function addTourItem() {
+            // Show editor with empty fields
+            document.getElementById('tourItemEditor').style.display = 'block';
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemPrice').value = '';
+            document.getElementById('itemDescription').value = '';
+            document.getElementById('itemHighlights').value = '';
+            document.getElementById('itemImage').value = '';
+            document.getElementById('itemImagePreview').innerHTML = '<span>Image Preview</span>';
+            
+            // Hide delete button for new items
+            document.getElementById('deleteTourItem').style.display = 'none';
+            
+            // Set save button to add new item
+            document.getElementById('saveTourItem').onclick = function() {
+                let storeData = JSON.parse(localStorage.getItem('storeData'));
+                
+                const newId = storeData.tours.items.length > 0 ? 
+                    Math.max(...storeData.tours.items.map(item => item.id)) + 1 : 1;
+                
+                const newItem = {
+                    id: newId,
+                    name: document.getElementById('itemName').value,
+                    category: document.getElementById('itemCategory').value,
+                    price: document.getElementById('itemPrice').value,
+                    description: document.getElementById('itemDescription').value,
+                    highlights: document.getElementById('itemHighlights').value,
+                    image: document.getElementById('itemImage').value
+                };
+                
+                storeData.tours.items.push(newItem);
+                localStorage.setItem('storeData', JSON.stringify(storeData));
+                
+                document.getElementById('tourItemEditor').style.display = 'none';
+                
+                // Reset the onclick to default behavior
+                document.getElementById('saveTourItem').onclick = saveExistingTourItem;
+                
+                // Update UI
+                renderTourItems();
+                renderTourItemsList();
+                
+                // Update contact form dropdown
+                initializeWebsite();
+            };
+        }
+        
+        // Save existing tour item
+        function saveExistingTourItem() {
+            const activeItem = document.querySelector('#tourItemsList div.active');
+            if (!activeItem) return;
+            
+            const itemId = parseInt(activeItem.getAttribute('data-id'));
+            let storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            const itemIndex = storeData.tours.items.findIndex(item => item.id === itemId);
+            
+            if (itemIndex !== -1) {
+                storeData.tours.items[itemIndex] = {
+                    id: itemId,
+                    name: document.getElementById('itemName').value,
+                    category: document.getElementById('itemCategory').value,
+                    price: document.getElementById('itemPrice').value,
+                    description: document.getElementById('itemDescription').value,
+                    highlights: document.getElementById('itemHighlights').value,
+                    image: document.getElementById('itemImage').value
+                };
+                
+                localStorage.setItem('storeData', JSON.stringify(storeData));
+                
+                // Update UI
+                renderTourItems();
+                renderTourItemsList();
+                
+                // Update contact form dropdown
+                initializeWebsite();
+            }
+        }
+        
+        // Add gallery image
+        function addGalleryImage() {
+            const newImage = document.getElementById('newGalleryImage').value;
+            if (newImage) {
+                let storeData = JSON.parse(localStorage.getItem('storeData'));
+                
+                if (storeData.gallery.images.includes(newImage)) {
+                    alert('This image is already in the gallery!');
+                    return;
+                }
+                
+                storeData.gallery.images.push(newImage);
+                localStorage.setItem('storeData', JSON.stringify(storeData));
+                
+                document.getElementById('newGalleryImage').value = '';
+                document.getElementById('galleryImagePreview').innerHTML = '<span>Image Preview</span>';
+                
+                // Update UI
+                renderGalleryImages();
+                renderGalleryImagesList();
+            }
+        }
+        
+        // Add new testimonial
+        function addTestimonial() {
+            // Show editor with empty fields
+            document.getElementById('testimonialEditor').style.display = 'block';
+            document.getElementById('testimonialText').value = '';
+            document.getElementById('testimonialAuthor').value = '';
+            document.getElementById('testimonialTitle').value = '';
+            
+            // Hide delete button for new testimonials
+            document.getElementById('deleteTestimonial').style.display = 'none';
+            
+            // Set save button to add new testimonial
+            document.getElementById('saveTestimonial').onclick = function() {
+                let storeData = JSON.parse(localStorage.getItem('storeData'));
+                
+                const newId = storeData.testimonials.length > 0 ? 
+                    Math.max(...storeData.testimonials.map(t => t.id)) + 1 : 1;
+                
+                const newTestimonial = {
+                    id: newId,
+                    text: document.getElementById('testimonialText').value,
+                    author: document.getElementById('testimonialAuthor').value,
+                    title: document.getElementById('testimonialTitle').value
+                };
+                
+                storeData.testimonials.push(newTestimonial);
+                localStorage.setItem('storeData', JSON.stringify(storeData));
+                
+                document.getElementById('testimonialEditor').style.display = 'none';
+                
+                // Reset the onclick to default behavior
+                document.getElementById('saveTestimonial').onclick = saveExistingTestimonial;
+                
+                // Update UI
+                renderTestimonials();
+                renderTestimonialsList();
+            };
+        }
+        
+        // Save existing testimonial
+        function saveExistingTestimonial() {
+            const activeTestimonial = document.querySelector('#testimonialsList div.active');
+            if (!activeTestimonial) return;
+            
+            const testimonialId = parseInt(activeTestimonial.getAttribute('data-id'));
+            let storeData = JSON.parse(localStorage.getItem('storeData'));
+            
+            const testimonialIndex = storeData.testimonials.findIndex(t => t.id === testimonialId);
+            
+            if (testimonialIndex !== -1) {
+                storeData.testimonials[testimonialIndex] = {
+                    id: testimonialId,
+                    text: document.getElementById('testimonialText').value,
+                    author: document.getElementById('testimonialAuthor').value,
+                    title: document.getElementById('testimonialTitle').value
+                };
+                
+                localStorage.setItem('storeData', JSON.stringify(storeData));
+                
+                // Update UI
+                renderTestimonials();
+                renderTestimonialsList();
+            }
+        }
+        
+        // Show admin login modal
+        function showAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('active');
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // Login function
+        function login(username, password) {
+            if (username === credentials.admin.username && password === credentials.admin.password) {
+                currentUser = credentials.admin;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                closeModal('adminLoginModal');
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('adminToggle').style.display = 'block';
+                return true;
+            }
+            return false;
+        }
+        
+        // Logout function
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('adminToggle').style.display = 'none';
+        }
+        
+        // Initialize the website
+        initializeWebsite();
+        
+        // Check if admin is logged in
+        if (currentUser && currentUser.role === 'admin') {
+            document.getElementById('adminToggle').style.display = 'block';
+        }
+        
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const prevBtn = document.getElementById('prevTestimonial');
+        const nextBtn = document.getElementById('nextTestimonial');
+        let currentTestimonial = 0;
+        
+        function showTestimonial(index) {
+            testimonials.forEach(testimonial => {
+                testimonial.classList.remove('active');
+            });
+            
+            currentTestimonial = (index + testimonials.length) % testimonials.length;
+            testimonials[currentTestimonial].classList.add('active');
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            showTestimonial(currentTestimonial - 1);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            showTestimonial(currentTestimonial + 1);
+        });
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            showTestimonial(currentTestimonial + 1);
+        }, 5000);
+        
+        // Event Listeners
+        // Admin login
+        document.getElementById('adminLoginBtn').addEventListener('click', () => {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            const errorElement = document.getElementById('adminLoginError');
+            
+            if (login(username, password)) {
+                errorElement.style.display = 'none';
+            } else {
+                errorElement.textContent = 'Invalid admin credentials';
+                errorElement.style.display = 'block';
+            }
+        });
+        
+        // Show admin login modal
+        showAdminLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showAdminLoginModal();
+        });
+        
+        // Close modals
+        document.getElementById('closeAdminModal').addEventListener('click', () => {
+            closeModal('adminLoginModal');
+        });
+        
+        document.getElementById('closeAdminPanel').addEventListener('click', () => {
+            document.getElementById('adminPanel').classList.remove('active');
+        });
+        
+        // Admin toggle button
+        adminToggle.addEventListener('click', () => {
+            document.getElementById('adminPanel').classList.toggle('active');
+        });
+        
+        // Save buttons
+        document.getElementById('saveGeneral').addEventListener('click', saveData);
+        document.getElementById('saveHero').addEventListener('click', saveData);
+        document.getElementById('saveAbout').addEventListener('click', saveData);
+        document.getElementById('saveContact').addEventListener('click', saveData);
+        
+        // Tour management
+        document.getElementById('addCategory').addEventListener('click', addCategory);
+        document.getElementById('deleteCategory').addEventListener('click', deleteCategory);
+        document.getElementById('addTourItem').addEventListener('click', addTourItem);
+        document.getElementById('saveTourItem').addEventListener('click', saveExistingTourItem);
+        
+        // Gallery management
+        document.getElementById('addGalleryImage').addEventListener('click', addGalleryImage);
+        document.getElementById('deleteGalleryImage').addEventListener('click', deleteGalleryImages);
+        
+        // Testimonials management
+        document.getElementById('addTestimonial').addEventListener('click', addTestimonial);
+        document.getElementById('saveTestimonial').addEventListener('click', saveExistingTestimonial);
+        
+        // Logout
+        document.getElementById('logoutAdmin').addEventListener('click', logout);
+        
+        // Image URL previews
+        document.getElementById('heroImage').addEventListener('input', (e) => {
+            const preview = document.getElementById('heroImagePreview');
+            if (e.target.value) {
+                preview.innerHTML = `<img src="${e.target.value}" alt="Hero Image Preview">`;
+            } else {
+                preview.innerHTML = '<span>Image Preview</span>';
+            }
+        });
+        
+        document.getElementById('aboutImage').addEventListener('input', (e) => {
+            const preview = document.getElementById('aboutImagePreview');
+            if (e.target.value) {
+                preview.innerHTML = `<img src="${e.target.value}" alt="About Image Preview">`;
+            } else {
+                preview.innerHTML = '<span>Image Preview</span>';
+            }
+        });
+        
+        document.getElementById('itemImage').addEventListener('input', (e) => {
+            const preview = document.getElementById('itemImagePreview');
+            if (e.target.value) {
+                preview.innerHTML = `<img src="${e.target.value}" alt="Tour Image Preview">`;
+            } else {
+                preview.innerHTML = '<span>Image Preview</span>';
+            }
+        });
+        
+        document.getElementById('newGalleryImage').addEventListener('input', (e) => {
+            const preview = document.getElementById('galleryImagePreview');
+            if (e.target.value) {
+                preview.innerHTML = `<img src="${e.target.value}" alt="Gallery Image Preview">`;
+            } else {
+                preview.innerHTML = '<span>Image Preview</span>';
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('nav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = nav.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Sticky Header
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmailInput').value;
+            const tour = document.getElementById('contactTour').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            const storeData = JSON.parse(localStorage.getItem('storeData'));
+            const selectedTour = storeData.tours.items.find(item => item.id == tour) || { name: 'General Inquiry' };
+            
+            // Send to WhatsApp
+            const whatsappNumber = "+1234567890"; // Replace with actual WhatsApp number
+            const whatsappMessage = `New inquiry from ${name} (${email}) about ${selectedTour.name}: ${message}`;
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+            
+            // Send to email (using mailto link as fallback)
+            const emailSubject = `Inquiry about ${selectedTour.name}`;
+            const emailBody = `Name: ${name}%0D%0AEmail: ${email}%0D%0ATour: ${selectedTour.name}%0D%0AMessage: ${message}`;
+            window.location.href = `mailto:${storeData.contact.email}?subject=${encodeURIComponent(emailSubject)}&body=${emailBody}`;
+            
+            // Show success message
+            alert('Thank you for your inquiry! We will contact you shortly.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
