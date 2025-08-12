@@ -892,7 +892,7 @@
     <div class="modal-overlay" id="adminLoginModal">
         <div class="login-modal">
             <span class="close-modal" id="closeAdminModal">&times;</span>
-            <h2>Admin Login</h2>
+            <h2>Login</h2>
             <div class="form-group">
                 <label for="adminUsername">Username</label>
                 <input type="text" id="adminUsername" placeholder="Enter username">
@@ -2321,7 +2321,7 @@
             const selectedTour = storeData.tours.items.find(item => item.id == tour) || { name: 'General Inquiry' };
             
             // Send to WhatsApp
-            const whatsappNumber = "+1234567890"; // Replace with actual WhatsApp number
+            const whatsappNumber = "+92 3255611624"; // Replace with actual WhatsApp number
             const whatsappMessage = `New inquiry from ${name} (${email}) about ${selectedTour.name}: ${message}`;
             window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
             
@@ -2336,4 +2336,5 @@
         });
     </script>
 </body>
+
 </html>
